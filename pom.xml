@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>com.eischet.root</groupId>
+        <artifactId>lib-public</artifactId>
+        <version>1.0.8</version>
+    </parent>
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.eischet.spnego</groupId>
+    <artifactId>janitor-docusign</artifactId>
+    <version>${revision}</version>
+
+    <properties>
+        <revision>1.0-SNAPSHOT</revision>
+        <maven.compiler.release>25</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <repositories>
+        <repository>
+            <id>repo-eischet-releases</id>
+            <name>Eischet Software Repository</name>
+            <url>https://repo.srv.eischet.net/releases</url>
+        </repository>
+        <repository>
+            <id>repo-eischet-snapshots</id>
+            <name>Eischet Software Repository</name>
+            <url>https://repo.srv.eischet.net/snapshots</url>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+
+    <pluginRepositories>
+        <pluginRepository>
+            <id>repo-eischet-releases</id>
+            <name>Eischet Software Repository</name>
+            <url>https://repo.srv.eischet.net/releases</url>
+        </pluginRepository>
+        <pluginRepository>
+            <id>repo-eischet-snapshots</id>
+            <name>Eischet Software Repository</name>
+            <url>https://repo.srv.eischet.net/snapshots</url>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </pluginRepository>
+    </pluginRepositories>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.docusign</groupId>
+            <artifactId>docusign-esign-java</artifactId>
+            <version>6.4.0</version>
+        </dependency>
+        <dependency>
+            <groupId>com.eischet.janitor</groupId>
+            <artifactId>janitor-api</artifactId>
+            <version>0.9.42</version>
+        </dependency>
+    </dependencies>
+
+
+</project>
