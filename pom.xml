@@ -10,12 +10,16 @@
 
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.eischet.spnego</groupId>
+    <groupId>com.eischet.janitor</groupId>
     <artifactId>janitor-docusign</artifactId>
     <version>${revision}</version>
 
     <properties>
         <revision>1.0-SNAPSHOT</revision>
+
+        <deps.docusign>6.4.0</deps.docusign>
+        <deps.janitor>0.9.42</deps.janitor>
+
         <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
@@ -52,17 +56,41 @@
         </pluginRepository>
     </pluginRepositories>
 
+    <dependencyManagement>
+        <dependencies>
+            <!-- as suggessted by https://github.com/junit-team/junit-examples/blob/main/junit-jupiter-starter-maven/pom.xml -->
+            <dependency>
+                <groupId>org.junit</groupId>
+                <artifactId>junit-bom</artifactId>
+                <version>6.0.1</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
     <dependencies>
         <dependency>
             <groupId>com.docusign</groupId>
             <artifactId>docusign-esign-java</artifactId>
-            <version>6.4.0</version>
+            <version>${deps.docusign}</version>
         </dependency>
         <dependency>
             <groupId>com.eischet.janitor</groupId>
-            <artifactId>janitor-api</artifactId>
-            <version>0.9.42</version>
+            <artifactId>janitor-lang</artifactId>
+            <version>${deps.janitor}</version>
         </dependency>
+        <dependency>
+            <groupId>com.eischet.janitor</groupId>
+            <artifactId>janitor-logging</artifactId>
+            <version>${deps.janitor}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+
     </dependencies>
 
 
