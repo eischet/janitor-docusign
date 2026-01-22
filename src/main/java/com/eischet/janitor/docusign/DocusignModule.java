@@ -34,7 +34,7 @@ public class DocusignModule extends JanitorComposed<DocusignModule> implements J
      * @param args Map of key/values
      * @return  the instance
      */
-    private static JanitorObject enableApply(final JanitorScriptProcess process, final JanitorObject created, final JCallArgs args) throws JanitorRuntimeException {
+    public static JanitorObject enableApply(final JanitorScriptProcess process, final JanitorObject created, final JCallArgs args) throws JanitorRuntimeException {
         if (args.size() == 0) {
             return created;
         } else if (args.size() == 1) {
