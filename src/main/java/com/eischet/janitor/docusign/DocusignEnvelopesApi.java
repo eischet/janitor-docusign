@@ -1,9 +1,11 @@
 package com.eischet.janitor.docusign;
 
 import com.docusign.esign.api.EnvelopesApi;
+import com.docusign.esign.client.ApiClient;
 import com.docusign.esign.client.ApiException;
 import com.docusign.esign.model.EnvelopeDefinition;
 import com.docusign.esign.model.EnvelopeSummary;
+import com.eischet.janitor.api.errors.runtime.JanitorNativeException;
 import com.eischet.janitor.api.types.composed.JanitorComposed;
 import com.eischet.janitor.api.types.dispatch.DispatchTable;
 import com.eischet.janitor.api.types.dispatch.Dispatcher;
@@ -20,7 +22,18 @@ public class DocusignEnvelopesApi extends JanitorComposed<DocusignEnvelopesApi> 
         // EnvelopesApi.CreateEnvelopeOptions
         DISPATCHER.addMethod("CreateEnvelopeOptions", (self, process, arguments) ->
                 DocusignModule.enableApply(process, new DocusignCreateEnvelopeOptions(self.getCreateEnvelopeOptions()), arguments));
-        // TODO: DISPATCH.addMethod("createEnvelope")
+        DISPATCHER.addMethod("createEnvelope", (self, process, arguments) -> {
+            final String accountId = arguments.getRequiredStringValue(0);
+            final DocusignEnvelopeDefinition envDef = arguments.getRequired(1, DocusignEnvelopeDefinition.class);
+            try {
+                final EnvelopeSummary result = self.envelopesApi.createEnvelope(
+                        accountId, envDef.getWrapped());
+                return new DocusignEnvelopeSummary(result);
+            } catch (Exception e) {
+                throw new JanitorNativeException(process, "Failed to create envelope", e);
+            }
+
+        });
     }
 
     protected final EnvelopesApi envelopesApi;
@@ -30,29 +43,13 @@ public class DocusignEnvelopesApi extends JanitorComposed<DocusignEnvelopesApi> 
         this.envelopesApi = envelopesApi;
     }
 
+    public DocusignEnvelopesApi(final ApiClient apiClient) {
+        super(DISPATCHER);
+        this.envelopesApi = new EnvelopesApi(apiClient);
+    }
+
     public EnvelopesApi.CreateEnvelopeOptions getCreateEnvelopeOptions() {
         return envelopesApi.new CreateEnvelopeOptions(); // I learned about this syntax just now.
     }
-
-    /*
-    //ds-snippet-start:eSign2Step3
-    public static EnvelopeSummary signingViaEmail(
-            EnvelopesApi envelopesApi,
-            String accountId,
-            EnvelopeDefinition envelope) throws ApiException {
-        var createEnvelopeResponse = envelopesApi.createEnvelopeWithHttpInfo(accountId, envelope,
-                envelopesApi.new CreateEnvelopeOptions());
-        Map<String, List<String>> headers = createEnvelopeResponse.getHeaders();
-        java.util.List<String> remaining = headers.get("X-RateLimit-Remaining");
-        java.util.List<String> reset = headers.get("X-RateLimit-Reset");
-
-        if (remaining != null & reset != null) {
-            Instant resetInstant = Instant.ofEpochSecond(Long.parseLong(reset.get(0)));
-            System.out.println("API calls remaining: " + remaining);
-            System.out.println("Next Reset: " + resetInstant);
-        }
-        return createEnvelopeResponse.getData();
-    }
-     */
 
 }

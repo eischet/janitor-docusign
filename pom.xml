@@ -17,11 +17,13 @@
     <properties>
         <revision>1.0-SNAPSHOT</revision>
 
-        <deps.docusign>6.4.0</deps.docusign>
+        <deps.docusign>6.5.0</deps.docusign>
         <deps.janitor>0.9.42</deps.janitor>
 
         <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <deps.bouncycastle>1.83</deps.bouncycastle>
     </properties>
 
     <repositories>
@@ -75,15 +77,77 @@
             <artifactId>docusign-esign-java</artifactId>
             <version>${deps.docusign}</version>
         </dependency>
+
+        <!--
+            When you actually use the SDK, you'll run into class loading errors due to a bunch of undeclared dependencies.
+            I tried to guess the correct deps here... How can they even produce a Jar when omitting all dependencies? That's so weird.
+        -->
+
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>2.21.0</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-annotations</artifactId>
+            <version>2.21</version>
+        </dependency>
+        <dependency>
+            <groupId>org.glassfish.jersey.core</groupId>
+            <artifactId>jersey-client</artifactId>
+            <version>4.0.1</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.glassfish.jersey.media</groupId>
+            <artifactId>jersey-media-json-jackson</artifactId>
+            <version>4.0.1</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.glassfish.jersey.media</groupId>
+            <artifactId>jersey-media-multipart</artifactId>
+            <version>4.0.1</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.bouncycastle</groupId>
+            <artifactId>bcprov-jdk18on</artifactId>
+            <version>${deps.bouncycastle}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.bouncycastle</groupId>
+            <artifactId>bcpkix-jdk18on</artifactId>
+            <version>${deps.bouncycastle}</version>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.ws.rs</groupId>
+            <artifactId>jakarta.ws.rs-api</artifactId>
+            <version>4.0.0</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.auth0</groupId>
+            <artifactId>java-jwt</artifactId>
+            <version>4.5.0</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <!-- scripting engine -->
         <dependency>
             <groupId>com.eischet.janitor</groupId>
             <artifactId>janitor-lang</artifactId>
             <version>${deps.janitor}</version>
         </dependency>
+
+        <!-- test stuff -->
         <dependency>
             <groupId>com.eischet.janitor</groupId>
             <artifactId>janitor-logging</artifactId>
             <version>${deps.janitor}</version>
+            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
