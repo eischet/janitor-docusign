@@ -28,6 +28,18 @@ public class DocusignApiClient extends JanitorComposed<DocusignApiClient> {
             log.warn("oAuthBasePath is write-only in the ApiClient."); // for whatever reason
             return "";
         }, (self, value) -> self.wrapped.setOAuthBasePath(value));
+
+        DISPATCHER.addMethod("getUserInfo", (self, process, args) -> {
+            try {
+                final DocusignOAuthToken janitorAccessToken = args.getRequired(0, DocusignOAuthToken.class);
+                OAuth.UserInfo userInfo = self.wrapped.getUserInfo(janitorAccessToken.getWrapped().getAccessToken());
+                return new DocusignUserInfo(userInfo);
+            } catch (Exception e) {
+                throw new JanitorNativeException(process, "error getting user information from token", e);
+            }
+            // String accountId = userInfo.getAccounts().get(0).getAccountId();
+        });
+
         DISPATCHER.addMethod("requestJWTUserToken", (self, process, arguments) -> {
             arguments.require(4, 5);
             final String clientId = arguments.getRequiredStringValue(0);

@@ -2,17 +2,13 @@ package com.eischet.janitor.docusign;
 
 import com.docusign.esign.api.EnvelopesApi;
 import com.docusign.esign.client.ApiClient;
-import com.docusign.esign.client.ApiException;
-import com.docusign.esign.model.EnvelopeDefinition;
+import com.docusign.esign.client.ApiResponse;
 import com.docusign.esign.model.EnvelopeSummary;
+import com.eischet.janitor.api.Janitor;
 import com.eischet.janitor.api.errors.runtime.JanitorNativeException;
+import com.eischet.janitor.api.types.builtin.JMap;
 import com.eischet.janitor.api.types.composed.JanitorComposed;
 import com.eischet.janitor.api.types.dispatch.DispatchTable;
-import com.eischet.janitor.api.types.dispatch.Dispatcher;
-
-import java.time.Instant;
-import java.util.List;
-import java.util.Map;
 
 public class DocusignEnvelopesApi extends JanitorComposed<DocusignEnvelopesApi> {
 
@@ -34,6 +30,26 @@ public class DocusignEnvelopesApi extends JanitorComposed<DocusignEnvelopesApi> 
             }
 
         });
+
+        DISPATCHER.addMethod("getDocumentWithHttpInfo", (self, process, arguments) -> {
+            final String accountId = arguments.getRequiredStringValue(0);
+            final String envelopeId = arguments.getRequiredStringValue(1);
+            final String documentId = arguments.getRequiredStringValue(2);
+            final JMap optionsMap = arguments.size() > 3 ? arguments.getRequired(4, JMap.class) : null;
+            final EnvelopesApi.GetDocumentOptions options = self.envelopesApi.new GetDocumentOptions();
+            final DocusignGetDocumentOptions docusignOptions = new DocusignGetDocumentOptions(options);
+            if (optionsMap != null) {
+                optionsMap.applyTo(process, docusignOptions);
+            }
+            try {
+                final ApiResponse<byte[]> response = self.envelopesApi.getDocumentWithHttpInfo(accountId, envelopeId, documentId, options);
+                final byte[] data = response.getData();
+                return Janitor.nullableBinary(data);
+            } catch (Exception e) {
+                throw new JanitorNativeException(process, "Failed to get document", e);
+            }
+        });
+
     }
 
     protected final EnvelopesApi envelopesApi;

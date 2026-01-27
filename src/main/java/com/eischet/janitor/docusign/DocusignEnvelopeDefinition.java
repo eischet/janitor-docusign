@@ -102,6 +102,12 @@ public class DocusignEnvelopeDefinition extends JanitorComposed<DocusignEnvelope
             return self;
         });
 
+        DISPATCHER.addMethod("addTemplateRole", (self, process, args) -> {
+            DocusignTemplateRole role = args.getRequired(0, DocusignTemplateRole.class);
+            self.wrapped.addTemplateRolesItem(role.getWrapped());
+            return self;
+        });
+
         // TODO: Add wrappers for complex object properties:
         // - PropertyMetadata: accessibilityMetadata, allowCommentsMetadata, allowMarkupMetadata, allowReassignMetadata, allowRecipientRecursionMetadata, allowViewHistoryMetadata, anySignerMetadata, asynchronousMetadata, authoritativeCopyMetadata, autoNavigationMetadata, brandIdMetadata, burnDefaultTabDataMetadata, certificateUriMetadata, completedDateTimeMetadata, copyRecipientDataMetadata, createdDateTimeMetadata, customFieldsUriMetadata, declinedDateTimeMetadata, deletedDateTimeMetadata, deliveredDateTimeMetadata, disableResponsiveDocumentMetadata, documentBase64Metadata, documentsCombinedUriMetadata, documentsUriMetadata, emailBlurbMetadata, emailSubjectMetadata, enableWetSignMetadata, enforceSignerVisibilityMetadata, envelopeIdMetadata, envelopeIdStampingMetadata, envelopeLocationMetadata, envelopeUriMetadata, expireAfterMetadata, expireDateTimeMetadata, expireEnabledMetadata, externalEnvelopeIdMetadata, hasCommentsMetadata, hasFormDataChangedMetadata, hasWavFileMetadata, holderMetadata, initialSentDateTimeMetadata, is21CFRPart11Metadata, isDynamicEnvelopeMetadata, isSignatureProviderEnvelopeMetadata, lastModifiedDateTimeMetadata, locationMetadata, messageLockMetadata, notificationUriMetadata, passwordMetadata, purgeCompletedDateMetadata, purgeRequestDateMetadata, purgeStateMetadata, recipientsLockMetadata, recipientsUriMetadata, sentDateTimeMetadata, signerCanSignOnMobileMetadata, signingLocationMetadata, statusChangedDateTimeMetadata, statusDateTimeMetadata, statusMetadata, templateIdMetadata, templatesUriMetadata, transactionIdMetadata, useDisclosureMetadata, uSigStateMetadata, voidedDateTimeMetadata, voidedReasonMetadata
         // - List<Attachment>: attachments

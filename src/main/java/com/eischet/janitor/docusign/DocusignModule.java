@@ -26,6 +26,7 @@ public class DocusignModule extends JanitorComposed<DocusignModule> implements J
         DISPATCHER.addMethod("Recipients", (self, process, args) -> enableApply(process, new DocusignRecipients(), args));
         DISPATCHER.addMethod("EnvelopeDefinition", (self, process, args) -> enableApply(process, new DocusignEnvelopeDefinition(), args));
         DISPATCHER.addMethod("Client", (self, process, args) -> enableApply(process, new DocusignApiClient(), args));
+        DISPATCHER.addMethod("TemplateRole", (self, process, args) -> enableApply(process, new DocusignTemplateRole(), args));
     }
 
     /**
