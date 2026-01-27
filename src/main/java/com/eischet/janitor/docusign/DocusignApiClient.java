@@ -25,7 +25,7 @@ public class DocusignApiClient extends JanitorComposed<DocusignApiClient> {
     static {
         DISPATCHER.addStringProperty("basePath", self -> self.wrapped.getBasePath(), (self, value) -> self.wrapped.setBasePath(value));
         DISPATCHER.addStringProperty("oauthBasePath", self -> {
-            log.warn("oAuthBasePath is write-only in the ApiClient."); // for whatever reason
+            log.debug("oAuthBasePath is write-only in the ApiClient."); // for whatever reason
             return "";
         }, (self, value) -> self.wrapped.setOAuthBasePath(value));
 
