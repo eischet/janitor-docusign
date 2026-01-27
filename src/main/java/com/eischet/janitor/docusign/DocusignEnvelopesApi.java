@@ -3,6 +3,7 @@ package com.eischet.janitor.docusign;
 import com.docusign.esign.api.EnvelopesApi;
 import com.docusign.esign.client.ApiClient;
 import com.docusign.esign.client.ApiResponse;
+import com.docusign.esign.model.Envelope;
 import com.docusign.esign.model.EnvelopeSummary;
 import com.eischet.janitor.api.Janitor;
 import com.eischet.janitor.api.errors.runtime.JanitorNativeException;
@@ -31,11 +32,29 @@ public class DocusignEnvelopesApi extends JanitorComposed<DocusignEnvelopesApi> 
 
         });
 
+        DISPATCHER.addMethod("getEnvelope", (self, process, arguments) -> {
+            final String accountId = arguments.getRequiredStringValue(0);
+            final String envelopeId = arguments.getRequiredStringValue(1);
+            final JMap optionsMap = arguments.size() > 2 ? arguments.getRequired(2, JMap.class) : null;
+            final EnvelopesApi.GetEnvelopeOptions options = self.envelopesApi.new GetEnvelopeOptions();
+            final DocusignGetEnvelopeOptions docusignOptions = new DocusignGetEnvelopeOptions(options);
+            if (optionsMap != null) {
+                optionsMap.applyTo(process, docusignOptions);
+            }
+            try {
+                final Envelope response = self.envelopesApi.getEnvelope(accountId, envelopeId, options);
+                return new DocusignEnvelope(response);
+            } catch (Exception e) {
+                throw new JanitorNativeException(process, "Failed to get document", e);
+            }
+        });
+
+
         DISPATCHER.addMethod("getDocumentWithHttpInfo", (self, process, arguments) -> {
             final String accountId = arguments.getRequiredStringValue(0);
             final String envelopeId = arguments.getRequiredStringValue(1);
             final String documentId = arguments.getRequiredStringValue(2);
-            final JMap optionsMap = arguments.size() > 3 ? arguments.getRequired(4, JMap.class) : null;
+            final JMap optionsMap = arguments.size() > 3 ? arguments.getRequired(3, JMap.class) : null;
             final EnvelopesApi.GetDocumentOptions options = self.envelopesApi.new GetDocumentOptions();
             final DocusignGetDocumentOptions docusignOptions = new DocusignGetDocumentOptions(options);
             if (optionsMap != null) {

@@ -15,7 +15,7 @@
     <version>${revision}</version>
 
     <properties>
-        <revision>1.3</revision>
+        <revision>1.4</revision>
 
         <deps.docusign>6.5.0</deps.docusign>
         <deps.janitor>0.9.42</deps.janitor>
