@@ -1,3 +1,5 @@
+MOVED TO: https://github.com/eischet/janitor/tree/main/janitor-modules/docusign
+
 # Janitor wrappers for the docusign SDK
 
 docusign dev portal: https://developers.docusign.com/docs/
